@@ -1,0 +1,24 @@
+{
+  "name": "interview-prep",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Full-stack interview prep — flashcard-style question bank (Java/OOP/Spring/Security/JPA/SQL/REST/React/TS/Git/Docker) for 1+ year roles.",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc && vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "highlight.js": "^11.9.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "devDependencies": {
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "@vitejs/plugin-react": "^4.3.4",
+    "typescript": "^5.7.2",
+    "vite": "^6.0.3"
+  }
+}
