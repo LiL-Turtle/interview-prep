@@ -186,8 +186,28 @@ main{margin-top:22px;display:flex;flex-direction:column;gap:30px;}
 
 footer{margin-top:40px;padding-top:18px;border-top:1px solid var(--border);color:var(--faint);font-size:12.5px;line-height:1.7;}
 
-.theme-btn{background:transparent;border:1px solid var(--border-strong);border-radius:9px;width:38px;height:38px;display:grid;place-items:center;cursor:pointer;color:var(--muted);flex:none;}
+.theme-btn{background:transparent;border:1px solid var(--border-strong);border-radius:9px;width:38px;height:38px;display:grid;place-items:center;cursor:pointer;color:var(--muted);flex:none;transition:color .18s,border-color .18s;}
 .theme-btn:hover{color:var(--accent-ink);border-color:var(--accent);}
+.theme-btn .sun,.theme-btn .moon{grid-area:1/1;}
+.theme-btn .moon{display:none;}
+:root[data-theme="dark"] .theme-btn .sun{display:none;}
+:root[data-theme="dark"] .theme-btn .moon{display:block;}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]) .theme-btn .sun{display:none;}
+  :root:not([data-theme="light"]) .theme-btn .moon{display:block;}
+}
+
+.lang-btn{display:inline-flex;align-items:center;height:38px;padding:3px;border:1px solid var(--border-strong);border-radius:9px;background:transparent;cursor:pointer;gap:2px;flex:none;}
+.lang-btn:hover{border-color:var(--accent);}
+.lang-btn span{font-size:11.5px;font-weight:700;letter-spacing:.5px;padding:4px 7px;border-radius:6px;color:var(--faint);line-height:1;transition:background .15s,color .15s;}
+.lang-btn span.on{background:var(--accent);color:#fff;}
+
+/* Theme switch: circular wave revealing the new theme, spreading from the toggle.
+   Progressive enhancement — browsers without View Transitions just swap instantly. */
+::view-transition-old(root),
+::view-transition-new(root){animation:none;mix-blend-mode:normal;}
+::view-transition-old(root){z-index:0;}
+::view-transition-new(root){z-index:1;}
 
 @media (max-width:560px){
   .q-btn{padding:14px 88px 13px 15px;}

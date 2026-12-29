@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react'
 import { highlight } from '@/lib'
+import { useI18n } from '@/i18n'
 
 const COPY_ICON = (
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -15,6 +16,7 @@ interface CodeBlockProps {
 }
 
 export function CodeBlock({ code, subset }: CodeBlockProps) {
+  const { t } = useI18n()
   const { html, label } = useMemo(() => highlight(code, subset), [code, subset])
   const [copied, setCopied] = useState(false)
 
@@ -35,7 +37,7 @@ export function CodeBlock({ code, subset }: CodeBlockProps) {
         <span className="code-lang">{label}</span>
         <button type="button" className={`code-copy${copied ? ' copied' : ''}`} onClick={copy}>
           {COPY_ICON}
-          <span>{copied ? 'Đã chép' : 'Chép'}</span>
+          <span>{copied ? t.copied : t.copy}</span>
         </button>
       </div>
       <pre>

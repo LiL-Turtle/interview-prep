@@ -1,5 +1,6 @@
 export * from './DifficultyBadge'
 export * from './Chip'
 export * from './ThemeToggle'
+export * from './LangToggle'
 export * from './ProgressBar'
 export * from './CodeBlock'

@@ -1,46 +1,47 @@
-import { ProgressBar, ThemeToggle } from '@/components/ui'
+import { ProgressBar, ThemeToggle, LangToggle } from '@/components/ui'
+import { useI18n } from '@/i18n'
 
 interface MastheadProps {
   total: number
   learned: number
   catCount: number
-  onThemeToggle: () => void
+  onThemeToggle: (origin?: { x: number; y: number }) => void
+  onLangToggle: () => void
 }
 
-export function Masthead({ total, learned, catCount, onThemeToggle }: MastheadProps) {
+export function Masthead({ total, learned, catCount, onThemeToggle, onLangToggle }: MastheadProps) {
+  const { t } = useI18n()
   const pct = total ? Math.round((learned / total) * 100) : 0
   return (
     <header className="masthead">
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: 12 }}>
         <div>
-          <p className="eyebrow">Ôn phỏng vấn · 1+ năm kinh nghiệm</p>
-          <h1>Bộ câu hỏi phỏng vấn Full-stack</h1>
+          <p className="eyebrow">{t.eyebrow}</p>
+          <h1>{t.title}</h1>
         </div>
-        <ThemeToggle onToggle={onThemeToggle} />
+        <div style={{ display: 'flex', gap: 8, flex: 'none' }}>
+          <LangToggle onToggle={onLangToggle} />
+          <ThemeToggle onToggle={onThemeToggle} title={t.themeTitle} />
+        </div>
       </div>
-      <p className="lede">
-        Bám sát CV của bạn — <b>Java 21 / Spring Boot / Spring Security (JWT) / JPA / MyBatis / SQL</b> ở backend và{' '}
-        <b>React / TypeScript / Next.js / TanStack Query / Zustand</b> ở frontend, cùng Git, Docker, kiến trúc
-        multi-tenant và câu hỏi hành vi. Bấm từng thẻ để lật đáp án gợi ý, tick <b>Thuộc</b> khi đã nắm. Tiến độ lưu
-        trong trình duyệt của bạn.
-      </p>
+      <p className="lede" dangerouslySetInnerHTML={{ __html: t.ledeHtml }} />
 
       <div className="stat-row">
         <div className="stat">
           <div className="n">{total}</div>
-          <div className="l">Tổng câu</div>
+          <div className="l">{t.statTotal}</div>
         </div>
         <div className="stat accent">
           <div className="n">{learned}</div>
-          <div className="l">Đã thuộc</div>
+          <div className="l">{t.statLearned}</div>
         </div>
         <div className="stat">
           <div className="n">{pct}%</div>
-          <div className="l">Hoàn thành</div>
+          <div className="l">{t.statDone}</div>
         </div>
         <div className="stat">
           <div className="n">{catCount}</div>
-          <div className="l">Chủ đề</div>
+          <div className="l">{t.statTopics}</div>
         </div>
       </div>
 

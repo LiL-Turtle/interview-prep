@@ -1,5 +1,6 @@
 import type { Category, Difficulty } from '@/data/questions'
 import { Chip } from '@/components/ui'
+import { useI18n, CAT_TITLE_EN } from '@/i18n'
 
 export type DiffFilter = 'all' | Difficulty
 
@@ -34,6 +35,8 @@ export function Toolbar({
   activeCat,
   onActiveCat,
 }: ToolbarProps) {
+  const { lang, t } = useI18n()
+  const catLabel = (c: Category) => (lang === 'en' ? CAT_TITLE_EN[c.id] ?? c.title : c.title)
   const select = (id: string) => {
     onActiveCat(id)
     if (id !== 'all') {
@@ -53,30 +56,30 @@ export function Toolbar({
             type="text"
             value={query}
             onChange={(e) => onQuery(e.target.value)}
-            placeholder="Tìm câu hỏi… (vd: JWT, N+1, useEffect, rebase)"
+            placeholder={t.searchPlaceholder}
             autoComplete="off"
           />
         </label>
-        <select aria-label="Lọc theo độ khó" value={diff} onChange={(e) => onDiff(e.target.value as DiffFilter)}>
-          <option value="all">Mọi độ khó</option>
-          <option value="basic">Cơ bản</option>
-          <option value="mid">Trung bình</option>
-          <option value="adv">Nâng cao</option>
+        <select aria-label={t.diffFilterAria} value={diff} onChange={(e) => onDiff(e.target.value as DiffFilter)}>
+          <option value="all">{t.diffAll}</option>
+          <option value="basic">{t.diffBasic}</option>
+          <option value="mid">{t.diffMid}</option>
+          <option value="adv">{t.diffAdv}</option>
         </select>
         <label className="toggle-only">
           <input type="checkbox" checked={onlyUnlearned} onChange={(e) => onOnlyUnlearned(e.target.checked)} />
-          Chưa thuộc
+          {t.onlyUnlearned}
         </label>
-        <button className="btn" type="button" title="Xóa toàn bộ tiến độ đã tick" onClick={onReset}>
-          Reset
+        <button className="btn" type="button" title={t.resetTitle} onClick={onReset}>
+          {t.reset}
         </button>
       </div>
       <div className="chips">
-        <Chip label="Tất cả" count={total} active={activeCat === 'all'} onClick={() => select('all')} />
+        <Chip label={t.chipAll} count={total} active={activeCat === 'all'} onClick={() => select('all')} />
         {cats.map((c) => (
           <Chip
             key={c.id}
-            label={c.title}
+            label={catLabel(c)}
             count={counts[c.id] ?? 0}
             active={activeCat === c.id}
             onClick={() => select(c.id)}
